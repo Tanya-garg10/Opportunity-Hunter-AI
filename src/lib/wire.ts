@@ -233,7 +233,9 @@ export async function fetchOpportunities(
             location: job.location || "Remote",
             deadline: "Rolling",
             apply_link: applyLink,
-            type: "Remote Work" as const, // We'll map "Remote Work" to "Job" or "Internship" based on user interests
+            // Tag with a sentinel that we re-map to a valid Opportunity type
+            // (Job/Internship) below in step 3.
+            type: "Remote Work" as unknown as Opportunity["type"],
             description: (job.description || "").replace(/<[^>]*>/g, "").slice(0, 250) + "...",
             skills_required: required,
           };
